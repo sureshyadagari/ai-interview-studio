@@ -1,5 +1,5 @@
-const CACHE='ai-interview-studio-offline-2';
-const ASSETS=['./','./index.html','./style.css','./data.js','./portable.js','./app.js','./live.js','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+const CACHE='ai-interview-studio-offline-3';
+const ASSETS=['./','./index.html','./style.css','./data.js','./portable.js','./app.js','./live.js','./daily-study.js','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('ai-interview-studio-offline-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
